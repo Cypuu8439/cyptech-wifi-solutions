@@ -35,25 +35,28 @@
     .packages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .package {
       border: 1.5px solid #d7e0e9; border-radius: 12px; padding: 14px 10px;
-      cursor: pointer; background: #fff; text-align: left;
+      cursor: pointer; background: #fff; color: #14243a;
+      text-align: left; min-height: 86px;
     }
-    .package.selected { border-color: #0877c9; background: #eef7ff; }
-    .package strong { display: block; font-size: 15px; margin-bottom: 5px; }
+    .package strong { display: block; color: #14243a; font-size: 15px; margin-bottom: 5px; }
     .package span { color: #66758a; font-size: 13px; }
+    .package.selected { border-color: #0877c9; background: #eef7ff; }
+    .package.selected strong { color: #075b99; }
     .total {
       margin: 20px 0; padding: 16px; border-radius: 12px;
       background: #f1f6fa; display: flex; justify-content: space-between;
       align-items: center;
     }
     .total strong { font-size: 22px; color: #0877c9; }
-    button {
+    .pay-button {
       width: 100%; border: 0; border-radius: 11px; padding: 15px;
       color: white; background: #0877c9; font-size: 16px;
       font-weight: 800; cursor: pointer;
     }
-    button:active { transform: scale(.99); }
+    .pay-button:active { transform: scale(.99); }
     .notice { margin-top: 15px; color: #718096; font-size: 11px; line-height: 1.5; text-align: center; }
     #result { display: none; margin-top: 16px; padding: 14px; border-radius: 10px; background: #eaf8ef; color: #176b37; line-height: 1.5; }
+    [hidden] { display: none !important; }
     @media (max-width: 360px) { .card { padding: 20px; } }
   </style>
 </head>
@@ -79,7 +82,7 @@
 
     <div class="field" id="daysField" hidden>
       <label for="days">Number of days</label>
-      <input id="days" type="number" min="1" step="1" value="7" inputmode="numeric">
+      <input id="days" type="number" min="1" step="1" placeholder="Enter number of days" inputmode="numeric">
     </div>
 
     <div class="field">
@@ -103,7 +106,7 @@
       <strong id="total">KSh 15</strong>
     </div>
 
-    <button type="button" id="payButton">PAY NOW</button>
+    <button type="button" class="pay-button" id="payButton">PAY NOW</button>
     <div id="result" role="status"></div>
     <p class="notice">Demo checkout only. This page does not yet initiate a real M-Pesa payment or activate WiFi access.</p>
   </main>
@@ -114,17 +117,19 @@
     const daysField = document.getElementById('daysField');
     const daysInput = document.getElementById('days');
     const total = document.getElementById('total');
-    const payButton = document.getElementById('payButton');
     const result = document.getElementById('result');
     let selectedPackage = 'hour';
 
+    function validDays() {
+      const raw = daysInput.value.trim();
+      if (raw === '') return 0;
+      const days = Number(raw);
+      return Number.isInteger(days) && days > 0 ? days : 0;
+    }
+
     function updateTotal() {
-      const days = Math.max(1, Math.floor(Number(daysInput.value) || 1));
-      if (selectedPackage === 'hour') {
-        total.textContent = 'KSh 15';
-      } else {
-        total.textContent = 'KSh ' + (days * 42).toLocaleString('en-KE');
-      }
+      const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
+      total.textContent = 'KSh ' + amount.toLocaleString('en-KE');
     }
 
     function choosePackage(type) {
@@ -143,9 +148,17 @@
     dailyPackage.addEventListener('click', () => choosePackage('daily'));
     daysInput.addEventListener('input', updateTotal);
 
-    payButton.addEventListener('click', () => {
+    document.getElementById('payButton').addEventListener('click', () => {
       const phone = document.getElementById('phone').value.trim();
       const phonePattern = /^0[17]\d{8}$/;
+
+      if (selectedPackage === 'daily' && validDays() === 0) {
+        result.style.display = 'block';
+        result.style.background = '#fff3e8';
+        result.style.color = '#9a4d00';
+        result.textContent = 'Please enter the number of days you want before continuing.';
+        return;
+      }
       if (!phonePattern.test(phone)) {
         result.style.display = 'block';
         result.style.background = '#fff3e8';
@@ -153,12 +166,16 @@
         result.textContent = 'Please enter a valid Safaricom number, for example 0712345678.';
         return;
       }
-      const amount = selectedPackage === 'hour' ? 15 : Math.max(1, Math.floor(Number(daysInput.value) || 1)) * 42;
-      const daysText = selectedPackage === 'hour' ? '1 hour' : Math.max(1, Math.floor(Number(daysInput.value) || 1)) + ' days';
+
+      const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
+      const packageText = selectedPackage === 'hour' ? '1 hour' : validDays() + ' days';
       result.style.display = 'block';
       result.style.background = '#eaf8ef';
       result.style.color = '#176b37';
-      result.innerHTML = 'Demo checkout details:<br>' + daysText + ', ' + document.getElementById('devices').value + ' device(s), total KSh ' + amount + '.<br><br><strong>WiFi password: YOUR-WIFI-PASSWORD</strong><br><small>Demo only: real M-Pesa payment and WiFi activation are not connected yet.</small>';
+      result.innerHTML = 'Demo checkout details:<br>' + packageText + ', ' +
+        document.getElementById('devices').value + ' device(s), total KSh ' + amount +
+        '.<br><br><strong>WiFi password: YOUR-WIFI-PASSWORD</strong><br>' +
+        '<small>Demo only: real M-Pesa payment and WiFi activation are not connected yet.</small>';
     });
   </script>
 </body>
