@@ -7,108 +7,105 @@
   <title>Cyptech WiFi Solutions</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 24px 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: Arial, sans-serif; color: #14243a;
-      background: linear-gradient(135deg, #06172b, #123d63);
-    }
-    .card {
-      width: 100%; max-width: 440px; background: #fff;
-      border-radius: 20px; padding: 26px;
-      box-shadow: 0 18px 50px rgba(0,0,0,.25);
-    }
-    .brand { text-align: center; margin-bottom: 22px; }
-    .brand-mark {
-      display: inline-flex; width: 54px; height: 54px; border-radius: 16px;
-      align-items: center; justify-content: center; color: #fff;
-      background: #0877c9; font-size: 25px; font-weight: 800;
-    }
-    h1 { margin: 12px 0 5px; font-size: 25px; }
-    .subtitle { color: #66758a; font-size: 14px; }
-    .field { margin: 17px 0; }
-    label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 14px; }
-    input, select {
-      width: 100%; padding: 13px 12px; border: 1px solid #ccd6e1;
-      border-radius: 10px; font-size: 16px; background: #fff; color: #14243a;
-    }
-    .packages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .package {
-      border: 1.5px solid #d7e0e9; border-radius: 12px; padding: 14px 10px;
-      cursor: pointer; background: #fff; color: #14243a;
-      text-align: left; min-height: 86px;
-    }
-    .package strong { display: block; color: #14243a; font-size: 15px; margin-bottom: 5px; }
-    .package span { color: #66758a; font-size: 13px; }
-    .package.selected { border-color: #0877c9; background: #eef7ff; }
-    .package.selected strong { color: #075b99; }
-    .total {
-      margin: 20px 0; padding: 16px; border-radius: 12px;
-      background: #f1f6fa; display: flex; justify-content: space-between;
-      align-items: center;
-    }
-    .total strong { font-size: 22px; color: #0877c9; }
-    .pay-button {
-      width: 100%; border: 0; border-radius: 11px; padding: 15px;
-      color: white; background: #0877c9; font-size: 16px;
-      font-weight: 800; cursor: pointer;
-    }
-    .pay-button:active { transform: scale(.99); }
-    .notice { margin-top: 15px; color: #718096; font-size: 11px; line-height: 1.5; text-align: center; }
-    #result { display: none; margin-top: 16px; padding: 14px; border-radius: 10px; background: #eaf8ef; color: #176b37; line-height: 1.5; }
-    [hidden] { display: none !important; }
-    @media (max-width: 360px) { .card { padding: 20px; } }
+    body { margin:0; min-height:100vh; padding:22px 13px; display:flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; color:#14243a; background:linear-gradient(135deg,#06172b,#123d63); }
+    .card { width:100%; max-width:460px; background:#fff; border-radius:20px; padding:23px; box-shadow:0 18px 50px rgba(0,0,0,.25); }
+    .brand { text-align:center; margin-bottom:20px; }
+    .brand-mark { display:inline-flex; width:52px; height:52px; border-radius:16px; align-items:center; justify-content:center; color:#fff; background:#0877c9; font-size:25px; font-weight:800; }
+    h1 { margin:10px 0 5px; font-size:25px; }
+    .subtitle,.muted { color:#66758a; font-size:13px; line-height:1.5; }
+    h2 { font-size:17px; margin:0 0 10px; }
+    .step-card { background:#f2f7fb; border:1px solid #dce8f1; border-radius:13px; padding:14px; margin:15px 0 20px; }
+    .step-card ol { padding-left:21px; margin:9px 0; }
+    .step-card li { margin:7px 0; font-size:13px; line-height:1.45; }
+    .tip { background:#fff7e8; color:#80551b; border-radius:9px; padding:10px; font-size:12px; line-height:1.45; margin-top:10px; }
+    .field { margin:16px 0; }
+    label { display:block; margin-bottom:8px; font-weight:700; font-size:14px; }
+    input,select { width:100%; padding:13px 12px; border:1px solid #ccd6e1; border-radius:10px; font-size:16px; background:#fff; color:#14243a; }
+    .packages { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .package { border:1.5px solid #d7e0e9; border-radius:12px; padding:14px 10px; cursor:pointer; background:#fff; color:#14243a; text-align:left; min-height:83px; }
+    .package strong { display:block; color:#14243a; font-size:15px; margin-bottom:5px; }
+    .package span { color:#66758a; font-size:13px; }
+    .package.selected { border-color:#0877c9; background:#eef7ff; }
+    .package.selected strong { color:#075b99; }
+    .mac-row { margin:10px 0; }
+    .mac-row small { display:block; color:#66758a; font-size:11px; margin:5px 0 0; }
+    .total { margin:19px 0; padding:15px; border-radius:12px; background:#f1f6fa; display:flex; justify-content:space-between; align-items:center; }
+    .total strong { font-size:22px; color:#0877c9; }
+    .submit-button,.copy-button { width:100%; border:0; border-radius:11px; padding:15px; color:white; background:#0877c9; font-size:15px; font-weight:800; cursor:pointer; }
+    .copy-button { margin-top:9px; background:#173d5e; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    #result { display:none; margin-top:16px; padding:14px; border-radius:10px; line-height:1.5; overflow-wrap:anywhere; }
+    #requestText { white-space:pre-wrap; font-size:12px; margin-top:9px; }
+    .notice { margin-top:15px; color:#718096; font-size:11px; line-height:1.5; text-align:center; }
+    [hidden] { display:none !important; }
+    @media(max-width:360px) { .card{padding:18px;} h1{font-size:22px;} }
   </style>
 </head>
 <body>
   <main class="card">
     <header class="brand">
       <div class="brand-mark">C</div>
-      <h1>Cyptech WiFi Solutions</h1>
-      <div class="subtitle">Choose your WiFi package and get connected</div>
+      <h1>Cyptech WiFi</h1>
+      <div class="subtitle">Affordable internet. Simple connection.</div>
     </header>
+
+    <section class="step-card" aria-labelledby="prepareTitle">
+      <h2 id="prepareTitle">Before you choose a package</h2>
+      <p class="muted">First, find and copy the Wi-Fi MAC address of the phone or device you want to connect.</p>
+      <ol>
+        <li>Open <strong>Settings</strong> on your phone.</li>
+        <li>Tap <strong>About phone</strong>.</li>
+        <li>Open <strong>Detailed info and specs</strong>.</li>
+        <li>Tap <strong>Status</strong>.</li>
+        <li>Find <strong>Wi-Fi MAC address</strong> and copy it.</li>
+        <li>Return to this Cyptech page and paste the address below.</li>
+      </ol>
+      <div class="tip"><strong>Important for Android:</strong> When connected to Cyptech Wi-Fi, set Privacy/MAC address type to <strong>Use device MAC</strong> so the address you submit matches the address seen by the router. On iPhone, find it under Settings → General → About → Wi-Fi Address.</div>
+      <div class="tip"><strong>Connection note:</strong> If Cyptech Wi-Fi has no internet until approval, use mobile data to open this page and submit your request.</div>
+    </section>
 
     <div class="field">
       <label>Choose your package</label>
       <div class="packages">
-        <button type="button" class="package selected" id="hourPackage" aria-pressed="true">
-          <strong>1-Hour Package</strong><span>KSh 15</span>
-        </button>
-        <button type="button" class="package" id="dailyPackage" aria-pressed="false">
-          <strong>Daily Package</strong><span>Choose your days</span>
-        </button>
+        <button type="button" class="package selected" id="hourPackage" aria-pressed="true"><strong>1-Hour Package</strong><span>KSh 15</span></button>
+        <button type="button" class="package" id="dailyPackage" aria-pressed="false"><strong>Daily Package</strong><span>KSh 42 per day</span></button>
       </div>
     </div>
 
     <div class="field" id="daysField" hidden>
       <label for="days">Number of days</label>
-      <input id="days" type="number" min="1" step="1" placeholder="Enter number of days" inputmode="numeric">
+      <input id="days" type="number" min="1" max="365" step="1" placeholder="Enter number of days" inputmode="numeric">
     </div>
 
     <div class="field">
-      <label for="devices">Number of devices</label>
+      <label for="devices">Number of devices to approve</label>
       <select id="devices">
-        <option value="1">1 device</option>
-        <option value="2">2 devices</option>
-        <option value="3" selected>3 devices</option>
-        <option value="4">4 devices</option>
-        <option value="5">5 devices</option>
+        <option value="1" selected>1 device</option><option value="2">2 devices</option><option value="3">3 devices</option><option value="4">4 devices</option><option value="5">5 devices</option>
       </select>
     </div>
 
     <div class="field">
+      <label>Wi-Fi MAC address(es)</label>
+      <div id="macFields"></div>
+      <div class="muted">Enter one MAC address for each device selected above. Example: C0:16:93:09:94:95</div>
+    </div>
+
+    <div class="field">
       <label for="phone">M-Pesa phone number</label>
-      <input id="phone" type="tel" inputmode="numeric" placeholder="07XXXXXXXX" maxlength="10">
+      <input id="phone" type="tel" inputmode="numeric" placeholder="07XXXXXXXX" maxlength="10" autocomplete="tel">
     </div>
 
-    <div class="total">
-      <span>Total to pay</span>
-      <strong id="total">KSh 15</strong>
-    </div>
+    <div class="total"><span>Total to pay</span><strong id="total">KSh 15</strong></div>
+    <button type="button" class="submit-button" id="submitButton">SUBMIT WI-FI APPROVAL REQUEST</button>
 
-    <button type="button" class="pay-button" id="payButton">PAY NOW</button>
-    <div id="result" role="status"></div>
-    <p class="notice">Demo checkout only. This page does not yet initiate a real M-Pesa payment or activate WiFi access.</p>
+    <section id="result" role="status" aria-live="polite">
+      <strong id="resultTitle">Request details prepared</strong>
+      <p id="resultMessage"></p>
+      <div id="requestText"></div>
+      <button type="button" class="copy-button" id="copyButton">COPY REQUEST DETAILS</button>
+    </section>
+
+    <p class="notice">Cyptech WiFi Solutions. Submitting this form prepares your approval request; it does not automatically approve the device or process an M-Pesa payment.</p>
   </main>
 
   <script>
@@ -116,20 +113,23 @@
     const dailyPackage = document.getElementById('dailyPackage');
     const daysField = document.getElementById('daysField');
     const daysInput = document.getElementById('days');
+    const devicesInput = document.getElementById('devices');
+    const macFields = document.getElementById('macFields');
     const total = document.getElementById('total');
     const result = document.getElementById('result');
     let selectedPackage = 'hour';
+    let requestDetails = '';
 
     function validDays() {
       const raw = daysInput.value.trim();
-      if (raw === '') return 0;
+      if (!raw) return 0;
       const days = Number(raw);
-      return Number.isInteger(days) && days > 0 ? days : 0;
+      return Number.isInteger(days) && days >= 1 && days <= 365 ? days : 0;
     }
 
     function updateTotal() {
       const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
-      total.textContent = 'KSh ' + amount.toLocaleString('en-KE');
+      total.textContent = selectedPackage === 'daily' && !validDays() ? 'KSh 0' : 'KSh ' + amount.toLocaleString('en-KE');
     }
 
     function choosePackage(type) {
@@ -144,39 +144,89 @@
       updateTotal();
     }
 
+    function renderMacFields() {
+      const count = Number(devicesInput.value);
+      const existing = [...macFields.querySelectorAll('input')].map(input => input.value);
+      macFields.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'mac-row';
+        const label = document.createElement('label');
+        label.htmlFor = 'mac' + (i + 1);
+        label.textContent = 'Device ' + (i + 1) + ' Wi-Fi MAC address';
+        const input = document.createElement('input');
+        input.id = 'mac' + (i + 1);
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.placeholder = 'AA:BB:CC:DD:EE:FF';
+        input.value = existing[i] || '';
+        input.setAttribute('aria-label', label.textContent);
+        wrapper.append(label, input);
+        macFields.appendChild(wrapper);
+      }
+    }
+
+    function showError(message) {
+      result.style.display = 'block';
+      result.style.background = '#fff3e8';
+      result.style.color = '#9a4d00';
+      document.getElementById('resultTitle').textContent = 'Please check your details';
+      document.getElementById('resultMessage').textContent = message;
+      document.getElementById('requestText').textContent = '';
+      document.getElementById('copyButton').hidden = true;
+    }
+
     hourPackage.addEventListener('click', () => choosePackage('hour'));
     dailyPackage.addEventListener('click', () => choosePackage('daily'));
     daysInput.addEventListener('input', updateTotal);
+    devicesInput.addEventListener('change', renderMacFields);
 
-    document.getElementById('payButton').addEventListener('click', () => {
+    document.getElementById('submitButton').addEventListener('click', () => {
       const phone = document.getElementById('phone').value.trim();
-      const phonePattern = /^0[17]\d{8}$/;
+      if (selectedPackage === 'daily' && !validDays()) return showError('Enter a whole number of days between 1 and 365.');
+      if (!/^0[17]\d{8}$/.test(phone)) return showError('Enter a valid Kenyan mobile number, for example 0712345678.');
 
-      if (selectedPackage === 'daily' && validDays() === 0) {
-        result.style.display = 'block';
-        result.style.background = '#fff3e8';
-        result.style.color = '#9a4d00';
-        result.textContent = 'Please enter the number of days you want before continuing.';
-        return;
-      }
-      if (!phonePattern.test(phone)) {
-        result.style.display = 'block';
-        result.style.background = '#fff3e8';
-        result.style.color = '#9a4d00';
-        result.textContent = 'Please enter a valid Safaricom number, for example 0712345678.';
-        return;
-      }
+      const macs = [...macFields.querySelectorAll('input')].map(input => input.value.trim().toUpperCase());
+      const macPattern = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
+      if (macs.some(mac => !macPattern.test(mac))) return showError('Enter a valid Wi-Fi MAC address for every selected device. Use the format AA:BB:CC:DD:EE:FF.');
+      if (new Set(macs).size !== macs.length) return showError('Each device must have a different MAC address.');
 
       const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
-      const packageText = selectedPackage === 'hour' ? '1 hour' : validDays() + ' days';
+      const packageName = selectedPackage === 'hour' ? '1 Hour' : validDays() + ' day(s)';
+      requestDetails = 'CYPTECH WIFI APPROVAL REQUEST\n' +
+        'Package: ' + packageName + '\n' +
+        'Total: KSh ' + amount + '\n' +
+        'M-Pesa phone: ' + phone + '\n' +
+        'Devices requested: ' + macs.length + '\n' +
+        macs.map((mac, index) => 'Device ' + (index + 1) + ' MAC: ' + mac).join('\n') + '\n' +
+        'Status: PENDING MANUAL APPROVAL';
+
       result.style.display = 'block';
-      result.style.background = '#eaf8ef';
-      result.style.color = '#176b37';
-      result.innerHTML = 'Demo checkout details:<br>' + packageText + ', ' +
-        document.getElementById('devices').value + ' device(s), total KSh ' + amount +
-        '.<br><br><strong>WiFi password: YOUR-WIFI-PASSWORD</strong><br>' +
-        '<small>Demo only: real M-Pesa payment and WiFi activation are not connected yet.</small>';
+      result.style.background = '#eef7ff';
+      result.style.color = '#12466d';
+      document.getElementById('resultTitle').textContent = 'Opening Cyptech WhatsApp';
+      document.getElementById('resultMessage').textContent = 'Your request details are ready. WhatsApp will open with your package, phone number and Wi-Fi MAC address(es) already filled in. Tap Send in WhatsApp to submit your approval request.';
+      document.getElementById('requestText').textContent = requestDetails;
+      document.getElementById('copyButton').hidden = false;
+      result.scrollIntoView({behavior:'smooth', block:'nearest'});
+
+      // Open WhatsApp with the customer's approval request pre-filled.
+      const whatsappUrl = 'https://wa.me/254714790486?text=' + encodeURIComponent(requestDetails);
+      window.location.href = whatsappUrl;
     });
+
+    document.getElementById('copyButton').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(requestDetails);
+        document.getElementById('copyButton').textContent = 'COPIED';
+      } catch (error) {
+        document.getElementById('resultMessage').textContent += ' Select and copy the request text above manually.';
+      }
+    });
+
+    renderMacFields();
+    updateTotal();
   </script>
 </body>
 </html>
