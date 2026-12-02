@@ -1,260 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b33">
-  <title>Cyptech WiFi Solutions</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; padding:22px 13px; display:flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; color:#14243a; background:linear-gradient(135deg,#06172b,#123d63); }
-    .card { width:100%; max-width:460px; background:#fff; border-radius:20px; padding:23px; box-shadow:0 18px 50px rgba(0,0,0,.25); }
-    .brand { text-align:center; margin-bottom:20px; }
-    .brand-mark { display:inline-flex; width:52px; height:52px; border-radius:16px; align-items:center; justify-content:center; color:#fff; background:#0877c9; font-size:25px; font-weight:800; }
-    h1 { margin:10px 0 5px; font-size:25px; }
-    .subtitle,.muted { color:#66758a; font-size:13px; line-height:1.5; }
-    h2 { font-size:17px; margin:0 0 10px; }
-    .step-card { background:#f2f7fb; border:1px solid #dce8f1; border-radius:13px; padding:14px; margin:15px 0 20px; }
-    .step-card ol { padding-left:21px; margin:9px 0; }
-    .step-card li { margin:7px 0; font-size:13px; line-height:1.45; }
-    .tip { background:#fff7e8; color:#80551b; border-radius:9px; padding:10px; font-size:12px; line-height:1.45; margin-top:10px; }
-    .field { margin:16px 0; }
-    label { display:block; margin-bottom:8px; font-weight:700; font-size:14px; }
-    input,select { width:100%; padding:13px 12px; border:1px solid #ccd6e1; border-radius:10px; font-size:16px; background:#fff; color:#14243a; }
-    .packages { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .package { border:1.5px solid #d7e0e9; border-radius:12px; padding:14px 10px; cursor:pointer; background:#fff; color:#14243a; text-align:left; min-height:83px; }
-    .package strong { display:block; color:#14243a; font-size:15px; margin-bottom:5px; }
-    .package span { color:#66758a; font-size:13px; }
-    .package.selected { border-color:#0877c9; background:#eef7ff; }
-    .package.selected strong { color:#075b99; }
-    .mac-row { margin:10px 0; }
-    .mac-row small { display:block; color:#66758a; font-size:11px; margin:5px 0 0; }
-    .total { margin:19px 0; padding:15px; border-radius:12px; background:#f1f6fa; display:flex; justify-content:space-between; align-items:center; }
-    .total strong { font-size:22px; color:#0877c9; }
-    .submit-button,.copy-button { width:100%; border:0; border-radius:11px; padding:15px; color:white; background:#0877c9; font-size:15px; font-weight:800; cursor:pointer; }
-    .submit-button { background:#128c4a; }
-    .submit-button:active { background:#0d713b; }
-    .copy-button { margin-top:9px; background:#173d5e; }
-    button:disabled { opacity:.45; cursor:not-allowed; }
-    #result { display:none; margin-top:16px; padding:14px; border-radius:10px; line-height:1.5; overflow-wrap:anywhere; }
-    #requestText { white-space:pre-wrap; font-size:12px; margin-top:9px; }
-    .payment-slot { margin-top:16px; padding:15px; border:1px dashed #9bb4c8; border-radius:12px; background:#f8fbfd; }
-    .payment-slot h2 { margin-bottom:6px; }
-    .payment-slot p { margin:0; color:#66758a; font-size:12px; line-height:1.5; }
-    .payment-slot button { width:100%; margin-top:12px; padding:13px; border:0; border-radius:10px; background:#aab7c3; color:#fff; font-weight:700; }
-    .notice { margin-top:15px; color:#718096; font-size:11px; line-height:1.5; text-align:center; }
-    [hidden] { display:none !important; }
-    @media(max-width:360px) { .card{padding:18px;} h1{font-size:22px;} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b33">
+<title>Cyptech WiFi Solutions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 13px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;color:#14243a;background:linear-gradient(135deg,#06172b,#123d63)}
+.card{width:100%;max-width:460px;background:#fff;border-radius:20px;padding:23px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.brand{text-align:center;margin-bottom:20px}.brand-mark{display:inline-flex;width:52px;height:52px;border-radius:16px;align-items:center;justify-content:center;color:#fff;background:#0877c9;font-size:25px;font-weight:800}
+h1{margin:10px 0 5px;font-size:25px}.subtitle,.muted{color:#66758a;font-size:13px;line-height:1.5}h2{font-size:17px;margin:0 0 10px}
+.step-card{background:#f2f7fb;border:1px solid #dce8f1;border-radius:13px;padding:14px;margin:15px 0 20px}.step-card ol{padding-left:21px;margin:9px 0}.step-card li{margin:7px 0;font-size:13px;line-height:1.45}
+.tip{background:#fff7e8;color:#80551b;border-radius:9px;padding:10px;font-size:12px;line-height:1.45;margin-top:10px}
+.field{margin:16px 0}label{display:block;margin-bottom:8px;font-weight:700;font-size:14px}input,select{width:100%;padding:13px 12px;border:1px solid #ccd6e1;border-radius:10px;font-size:16px;background:#fff;color:#14243a}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:10px}.package{border:1.5px solid #d7e0e9;border-radius:12px;padding:14px 10px;cursor:pointer;background:#fff;color:#14243a;text-align:left;min-height:83px}.package strong{display:block;color:#14243a;font-size:15px;margin-bottom:5px}.package span{color:#66758a;font-size:13px}.package.selected{border-color:#0877c9;background:#eef7ff}.package.selected strong{color:#075b99}
+.mac-row{margin:10px 0}.total{margin:19px 0;padding:15px;border-radius:12px;background:#f1f6fa;display:flex;justify-content:space-between;align-items:center}.total strong{font-size:22px;color:#0877c9}
+.submit-button,.whatsapp-link,.secondary-button{display:block;width:100%;border:0;border-radius:11px;padding:15px;color:white;background:#0877c9;font-size:15px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}.whatsapp-link{margin-top:12px;background:#168b50}.secondary-button{margin-top:9px;background:#173d5e}.secondary-button:disabled,.submit-button:disabled{opacity:.5;cursor:not-allowed}
+.payment-slot{margin-top:16px;padding:15px;border:1px solid #cfe0ec;border-radius:12px;background:#f8fbfd}.payment-slot h2{margin-bottom:6px}.payment-slot p{margin:0 0 10px;color:#66758a;font-size:12px;line-height:1.5}
+.payment-status{margin:14px 0;padding:13px;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.payment-status strong{display:block;margin-bottom:5px}.payment-status.pending{background:#fff7e8;color:#80551b}.payment-status.success{background:#effaf3;color:#17683e}.payment-status.error{background:#fff3e8;color:#9a4d00}.payment-status.neutral{background:#f1f6fa;color:#40546a}.payment-ref{display:block;margin-top:8px;font-family:monospace;font-size:12px;overflow-wrap:anywhere}
+.send-box{margin:16px 0;padding:14px;border:1px solid #cfe4d8;background:#f1fbf5;border-radius:13px}.send-box h2{color:#17683e}.send-table{width:100%;border-collapse:collapse;margin-top:13px;font-size:13px}.send-table th,.send-table td{border:1px solid #d7e0e9;padding:10px;text-align:left;vertical-align:top}.send-table th{background:#edf5fb}
+.notice{margin-top:15px;color:#718096;font-size:11px;line-height:1.5;text-align:center}[hidden]{display:none!important}
+@media(max-width:360px){.card{padding:18px}h1{font-size:22px}}
+</style>
 </head>
 <body>
-  <main class="card">
-    <header class="brand">
-      <div class="brand-mark">C</div>
-      <h1>Cyptech WiFi</h1>
-      <div class="subtitle">Affordable internet. Simple connection.</div>
-    </header>
+<main class="card">
+<header class="brand"><div class="brand-mark">C</div><h1>Cyptech WiFi</h1><div class="subtitle">Affordable internet. Simple connection.</div></header>
+<section class="step-card">
+ <h2>Before you choose a package</h2>
+ <p class="muted">First, find and copy the Wi-Fi MAC address of each device you want to connect.</p>
+ <ol><li>Open Settings on your phone.</li><li>Tap About phone.</li><li>Open Detailed info and specs.</li><li>Tap Status.</li><li>Find Wi-Fi MAC address and copy it.</li><li>Return here and enter one address for each device.</li><li>After M-Pesa confirms payment, send the approval request on WhatsApp.</li></ol>
+ <div class="tip"><strong>Important for Android:</strong> When connected to Cyptech Wi-Fi, set Privacy/MAC address type to Use device MAC. On iPhone, find it under Settings → General → About → Wi-Fi Address.</div>
+ <div class="tip"><strong>Connection note:</strong> If Cyptech Wi-Fi has no internet until approval, use mobile data to open this page.</div>
+</section>
+<div class="field"><label>Choose your package</label><div class="packages">
+ <button type="button" class="package selected" id="hourPackage" aria-pressed="true"><strong>1-Hour Package</strong><span>KSh 15</span></button>
+ <button type="button" class="package" id="dailyPackage" aria-pressed="false"><strong>Daily Package</strong><span>KSh 42 per day</span></button>
+</div></div>
+<div class="field" id="daysField" hidden><label for="days">Number of days</label><input id="days" type="number" min="1" max="365" step="1" placeholder="Enter number of days" inputmode="numeric"></div>
+<div class="field"><label for="devices">Number of devices to approve</label><select id="devices"><option value="1" selected>1 device</option><option value="2">2 devices</option><option value="3">3 devices</option><option value="4">4 devices</option><option value="5">5 devices</option></select></div>
+<div class="field"><label>Wi-Fi MAC address(es)</label><div id="macFields"></div><div class="muted">Enter one different MAC address for each device selected above. Example: C0:16:93:09:94:95</div></div>
+<section class="send-box"><h2>How payment and approval work</h2><p class="muted">The payment prompt is sent to the M-Pesa number you enter below. This page checks the gateway’s payment status. After confirmed payment, send your device details to Cyptech on WhatsApp for manual Wi-Fi approval.</p>
+<table class="send-table"><tr><th>Step</th><th>What happens</th></tr><tr><td>1</td><td>Enter your package, phone number, and device MAC address(es).</td></tr><tr><td>2</td><td>Tap the M-Pesa payment button and enter your PIN on the prompt.</td></tr><tr><td>3</td><td>Wait for this page to show payment confirmation.</td></tr><tr><td>4</td><td>Tap the WhatsApp button to submit your approval request.</td></tr></table></section>
+<div class="field"><label for="phone">M-Pesa phone number</label><input id="phone" type="tel" inputmode="numeric" placeholder="07XXXXXXXX" maxlength="13" autocomplete="tel"><div class="muted">Use a Kenyan M-Pesa number, such as 0712345678 or +254712345678.</div></div>
+<div class="total"><span>Total to pay</span><strong id="total">KSh 15</strong></div>
+<section class="payment-slot" id="payment-section"><h2>Pay with M-Pesa</h2><p>Tap below to request an STK Push. Enter your M-Pesa PIN only in the prompt on your phone. Payment status may take a few moments to update.</p>
+ <div id="paymentStatus" class="payment-status neutral" role="status" aria-live="polite" hidden><strong id="statusTitle"></strong><span id="statusMessage"></span><span class="payment-ref" id="statusReference" hidden></span></div>
+ <button type="button" class="submit-button" id="payButton">PAY KSH 15 VIA M-PESA</button>
+ <button type="button" class="secondary-button" id="checkStatusButton" hidden>CHECK PAYMENT STATUS</button>
+ <a href="#" class="whatsapp-link" id="whatsappLink" hidden>SEND CONFIRMED PAYMENT + WI-FI REQUEST TO WHATSAPP</a>
+</section>
+<p class="notice">Cyptech WiFi Solutions. Internet access is enabled only after payment is confirmed and the device MAC address is added to the Tenda whitelist. Payment confirmation on this page does not automatically approve a device.</p>
+</main>
+<script>
+const hourPackage=document.getElementById('hourPackage');
+const dailyPackage=document.getElementById('dailyPackage');
+const daysField=document.getElementById('daysField');
+const daysInput=document.getElementById('days');
+const devicesInput=document.getElementById('devices');
+const macFields=document.getElementById('macFields');
+const total=document.getElementById('total');
+const phoneInput=document.getElementById('phone');
+const statusBox=document.getElementById('paymentStatus');
+const payButton=document.getElementById('payButton');
+const checkButton=document.getElementById('checkStatusButton');
+const whatsappLink=document.getElementById('whatsappLink');
+const PAYMENT_STORAGE_KEY='cyptech-stk-payment-v1';
+const TERMINAL_STATUSES=new Set(['completed','failed','cancelled']);
+let selectedPackage='hour';
+let currentPayment=null;
+let pollTimer=null;
+let autoPollUntil=0;
+let polling=false;
 
-    <section class="step-card" aria-labelledby="prepareTitle">
-      <h2 id="prepareTitle">Before you choose a package</h2>
-      <p class="muted">First, find and copy the Wi-Fi MAC address of the phone or device you want to connect.</p>
-      <ol>
-        <li>Open <strong>Settings</strong> on your phone.</li>
-        <li>Tap <strong>About phone</strong>.</li>
-        <li>Open <strong>Detailed info and specs</strong>.</li>
-        <li>Tap <strong>Status</strong>.</li>
-        <li>Find <strong>Wi-Fi MAC address</strong> and copy it.</li>
-        <li>Return to this Cyptech page and paste the address below.</li>
-      </ol>
-      <div class="tip"><strong>Important for Android:</strong> When connected to Cyptech Wi-Fi, set Privacy/MAC address type to <strong>Use device MAC</strong> so the address you submit matches the address seen by the router. On iPhone, find it under Settings → General → About → Wi-Fi Address.</div>
-      <div class="tip"><strong>Connection note:</strong> If Cyptech Wi-Fi has no internet until approval, use mobile data to open this page and submit your request.</div>
-    </section>
+function validDays(){const raw=daysInput.value.trim();if(!raw)return 0;const days=Number(raw);return Number.isInteger(days)&&days>=1&&days<=365?days:0;}
+function currentAmount(){return selectedPackage==='hour'?15:validDays()*42;}
+function updateTotal(){const amount=currentAmount();total.textContent=selectedPackage==='daily'&&!validDays()?'KSh 0':'KSh '+amount.toLocaleString('en-KE');payButton.textContent='PAY KSH '+(selectedPackage==='daily'&&!validDays()?'—':amount.toLocaleString('en-KE'))+' VIA M-PESA';}
+function choosePackage(type){if(currentPayment&&!TERMINAL_STATUSES.has(currentPayment.status))return;selectedPackage=type;const isHour=type==='hour';hourPackage.classList.toggle('selected',isHour);dailyPackage.classList.toggle('selected',!isHour);hourPackage.setAttribute('aria-pressed',String(isHour));dailyPackage.setAttribute('aria-pressed',String(!isHour));daysField.hidden=isHour;updateTotal();}
+function renderMacFields(){const count=Number(devicesInput.value);const existing=[...macFields.querySelectorAll('input')].map(input=>input.value);macFields.innerHTML='';for(let i=0;i<count;i++){const wrapper=document.createElement('div');wrapper.className='mac-row';const label=document.createElement('label');label.htmlFor='mac'+(i+1);label.textContent='Device '+(i+1)+' Wi-Fi MAC address';const input=document.createElement('input');input.id='mac'+(i+1);input.type='text';input.autocomplete='off';input.spellcheck=false;input.placeholder='AA:BB:CC:DD:EE:FF';input.value=existing[i]||'';input.setAttribute('aria-label',label.textContent);wrapper.append(label,input);macFields.appendChild(wrapper);}}
+function getMacs(){const macs=[...macFields.querySelectorAll('input')].map(input=>input.value.trim().toUpperCase());const pattern=/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;if(macs.length<1||macs.some(mac=>!pattern.test(mac)))throw new Error('Enter a valid Wi-Fi MAC address for every selected device. Use AA:BB:CC:DD:EE:FF.');if(new Set(macs).size!==macs.length)throw new Error('Each device must have a different MAC address.');return macs;}
+function normalizePhone(raw){const compact=raw.trim().replace(/[\s-]/g,'');if(/^0[17]\d{8}$/.test(compact))return '+254'+compact.slice(1);if(/^\+254[17]\d{8}$/.test(compact))return compact;throw new Error('Enter a valid Kenyan M-Pesa number, for example 0712345678.');}
+function packageLabel(type,days){return type==='hour'?'1 Hour':days+' day(s)';}
+function showStatus(kind,title,message,reference=''){statusBox.className='payment-status '+kind;statusBox.hidden=false;document.getElementById('statusTitle').textContent=title;document.getElementById('statusMessage').textContent=message;const referenceBox=document.getElementById('statusReference');referenceBox.hidden=!reference;referenceBox.textContent=reference?'Payment reference: '+reference:'';}
+function savePayment(){if(!currentPayment)return;try{sessionStorage.setItem(PAYMENT_STORAGE_KEY,JSON.stringify({requestId:currentPayment.requestId,packageType:currentPayment.packageType,days:currentPayment.days,amount:currentPayment.amount,status:currentPayment.status,receipt:currentPayment.receipt||'',createdAt:currentPayment.createdAt}));}catch(error){/* Payment can still be checked in this page session. */}}
+function clearSavedPayment(){try{sessionStorage.removeItem(PAYMENT_STORAGE_KEY);}catch(error){/* Ignore unavailable storage. */}}
+function restorePayment(){try{const saved=JSON.parse(sessionStorage.getItem(PAYMENT_STORAGE_KEY)||'null');if(!saved||typeof saved.requestId!=='string'||!/^cyptech-[0-9a-f-]{36}$/.test(saved.requestId))return null;if(!['hour','daily'].includes(saved.packageType)||!Number.isInteger(saved.amount))return null;return saved;}catch(error){return null;}}
+function syncControls(){const unresolved=currentPayment&&!TERMINAL_STATUSES.has(currentPayment.status);payButton.disabled=Boolean(unresolved);payButton.textContent=unresolved?'PAYMENT IN PROGRESS':'PAY KSH '+currentAmount().toLocaleString('en-KE')+' VIA M-PESA';hourPackage.disabled=Boolean(unresolved);dailyPackage.disabled=Boolean(unresolved);daysInput.disabled=Boolean(unresolved);checkButton.hidden=!currentPayment||TERMINAL_STATUSES.has(currentPayment.status);checkButton.disabled=!currentPayment||polling;whatsappLink.hidden=!currentPayment||currentPayment.status!=='completed';payButton.hidden=Boolean(currentPayment&&currentPayment.status==='completed');}
+function buildApprovalRequest(){const phone=normalizePhone(phoneInput.value);const macs=getMacs();const label=packageLabel(currentPayment.packageType,currentPayment.days);const submittedAt=new Date();const durationMinutes=currentPayment.packageType==='hour'?60:currentPayment.days*24*60;const expiryAt=new Date(submittedAt.getTime()+(durationMinutes+20)*60*1000);const kenyaTime=date=>new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',day:'2-digit',month:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(date);const lines=['CYPTECH WIFI APPROVAL REQUEST','Package: '+label,'Amount paid: KSh '+currentPayment.amount,'M-Pesa phone: '+phone,'Payment status: CONFIRMED','Payment reference: '+currentPayment.requestId,'Request time: '+kenyaTime(submittedAt),'EXPIRY TIME (includes 20-minute grace): '+kenyaTime(expiryAt)];if(currentPayment.receipt)lines.push('M-Pesa receipt: '+currentPayment.receipt);lines.push('Devices requested: '+macs.length,...macs.map((mac,index)=>'Device '+(index+1)+' MAC: '+mac),'Status: PENDING MANUAL APPROVAL');return lines.join('\n');}
+function openWhatsApp(){try{if(!currentPayment||currentPayment.status!=='completed')throw new Error('WhatsApp approval is available only after payment is confirmed.');const request=buildApprovalRequest();window.location.href='https://wa.me/254714790486?text='+encodeURIComponent(request);}catch(error){showStatus('error','Please check your details',error.message,currentPayment?.requestId||'');}}
+function schedulePoll(delay=3000){if(pollTimer)clearTimeout(pollTimer);if(Date.now()>=autoPollUntil){checkButton.hidden=false;checkButton.disabled=false;return;}pollTimer=setTimeout(()=>checkPaymentStatus(false),delay);}
+async function checkPaymentStatus(){if(!currentPayment||polling)return;polling=true;checkButton.disabled=true;try{const response=await fetch('/api/payment-status?request_id='+encodeURIComponent(currentPayment.requestId),{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Status check did not complete. Your payment reference has been kept; try checking again.');const status=String(data.status||data.paymentStatus||'pending').toLowerCase();currentPayment.status=TERMINAL_STATUSES.has(status)?status:'pending';currentPayment.receipt=typeof data.receipt==='string'?data.receipt:'';savePayment();syncControls();if(status==='completed'){showStatus('success','Payment confirmed','The gateway reports that payment is complete. You can now send your MAC address details to WhatsApp for manual approval.',currentPayment.requestId);if(pollTimer)clearTimeout(pollTimer);}else if(status==='failed'||status==='cancelled'){showStatus('error',status==='failed'?'Payment failed':'Payment cancelled','The gateway did not confirm this payment. You may start a new payment attempt when ready.',currentPayment.requestId);if(pollTimer)clearTimeout(pollTimer);}else{showStatus('pending','Waiting for M-Pesa confirmation','Status is still pending. Keep this page open; it checks again automatically. Do not start another payment while this request is unresolved.',currentPayment.requestId);if(Date.now()<autoPollUntil)schedulePoll(3000);else{checkButton.hidden=false;checkButton.disabled=false;document.getElementById('statusMessage').textContent='Status is still unresolved. Tap “Check payment status” to look again. Do not start a second payment for this request.';}}}catch(error){showStatus('pending','Could not confirm status yet',error.message,currentPayment.requestId);if(Date.now()<autoPollUntil)schedulePoll(5000);else{checkButton.hidden=false;checkButton.disabled=false;}}finally{polling=false;if(checkButton&&!checkButton.hidden)checkButton.disabled=false;}}
+async function startPayment(){try{if(currentPayment&&!TERMINAL_STATUSES.has(currentPayment.status))throw new Error('A payment request is already unresolved. Check its status before starting another.');const phone=normalizePhone(phoneInput.value);getMacs();if(selectedPackage==='daily'&&!validDays())throw new Error('Enter a whole number of days between 1 and 365.');const amount=currentAmount();if(!Number.isInteger(amount)||amount<1||amount>70000)throw new Error('The payment amount is outside the supported range.');if(!window.crypto?.randomUUID)throw new Error('This browser cannot securely create a payment reference. Please update it and try again.');const days=selectedPackage==='daily'?validDays():1;currentPayment={requestId:'cyptech-'+window.crypto.randomUUID(),packageType:selectedPackage,days,amount,status:'pending',receipt:'',createdAt:new Date().toISOString()};savePayment();autoPollUntil=Date.now()+120000;syncControls();showStatus('pending','Sending M-Pesa request','A payment request is being sent for KSh '+amount+'. If prompted, enter your PIN on your phone. This can create a real M-Pesa prompt.',currentPayment.requestId);const response=await fetch('/api/stk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({request_id:currentPayment.requestId,phone_number:phone,package_type:selectedPackage,days})});const data=await response.json().catch(()=>({}));if(!response.ok){if(data.safeToRetry===true){clearSavedPayment();currentPayment=null;syncControls();showStatus('error','Payment request not started',data.error||'The payment service is not ready. Please try later.',data.requestId||'');return;}showStatus('pending','Payment outcome not yet confirmed',data.error||'The request may have reached the gateway. Check its status using the same reference before trying again.',currentPayment.requestId);syncControls();checkButton.hidden=false;checkButton.disabled=false;if(Date.now()<autoPollUntil)schedulePoll(2500);return;}currentPayment.status=String(data.status||data.paymentStatus||'pending').toLowerCase();if(!TERMINAL_STATUSES.has(currentPayment.status))currentPayment.status='pending';savePayment();showStatus('pending','M-Pesa prompt requested','Check your phone and enter your M-Pesa PIN if the prompt appears. This page will check payment status automatically.',currentPayment.requestId);syncControls();if(currentPayment.status==='completed'||currentPayment.status==='failed'||currentPayment.status==='cancelled'){await checkPaymentStatus();}else{schedulePoll(2500);}}catch(error){if(currentPayment&&!TERMINAL_STATUSES.has(currentPayment.status)){showStatus('pending','Payment outcome not yet confirmed','The request may have reached the gateway. Check this same reference before trying again. '+error.message,currentPayment.requestId);syncControls();checkButton.hidden=false;checkButton.disabled=false;if(Date.now()<autoPollUntil)schedulePoll(2500);}else{showStatus('error','Please check your details',error.message,currentPayment?.requestId||'');payButton.disabled=false;}}}
 
-    <div class="field">
-      <label>Choose your package</label>
-      <div class="packages">
-        <button type="button" class="package selected" id="hourPackage" aria-pressed="true"><strong>1-Hour Package</strong><span>KSh 15</span></button>
-        <button type="button" class="package" id="dailyPackage" aria-pressed="false"><strong>Daily Package</strong><span>KSh 42 per day</span></button>
-      </div>
-    </div>
-
-    <div class="field" id="daysField" hidden>
-      <label for="days">Number of days</label>
-      <input id="days" type="number" min="1" max="365" step="1" placeholder="Enter number of days" inputmode="numeric">
-    </div>
-
-    <div class="field">
-      <label for="devices">Number of devices to approve</label>
-      <select id="devices">
-        <option value="1" selected>1 device</option><option value="2">2 devices</option><option value="3">3 devices</option><option value="4">4 devices</option><option value="5">5 devices</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Wi-Fi MAC address(es)</label>
-      <div id="macFields"></div>
-      <div class="muted">Enter one MAC address for each device selected above. Example: C0:16:93:09:94:95</div>
-    </div>
-
-    <div class="field">
-      <label for="phone">M-Pesa phone number</label>
-      <input id="phone" type="tel" inputmode="numeric" placeholder="07XXXXXXXX" maxlength="10" autocomplete="tel">
-    </div>
-
-    <div class="total"><span>Total to pay</span><strong id="total">KSh 15</strong></div>
-    <button type="button" class="submit-button" id="submitButton">SEND REQUEST ON WHATSAPP</button>
-
-    <section id="result" role="status" aria-live="polite">
-      <strong id="resultTitle">Request details prepared</strong>
-      <p id="resultMessage"></p>
-      <div id="requestText"></div>
-      <button type="button" class="copy-button" id="copyButton">COPY REQUEST DETAILS</button>
-    </section>
-
-    <section class="payment-slot" id="payment-section">
-      <h2>Next: Make payment</h2>
-      <p>After sending your Wi-Fi approval request on WhatsApp, return to this page. Your payment page will be connected here by Cyptech. No payment is collected by this page yet.</p>
-      <!-- PAYMENT INTEGRATION PLACEHOLDER: Add your payment page URL/action here when ready. -->
-      <button type="button" disabled>PAYMENT PAGE NOT CONNECTED YET</button>
-    </section>
-
-    <p class="notice">Cyptech WiFi Solutions. WhatsApp requests are sent to the administrator for manual review. Internet access is enabled only after payment is confirmed and the device MAC address is added to the Tenda whitelist.</p>
-  </main>
-
-  <script>
-    const hourPackage = document.getElementById('hourPackage');
-    const dailyPackage = document.getElementById('dailyPackage');
-    const daysField = document.getElementById('daysField');
-    const daysInput = document.getElementById('days');
-    const devicesInput = document.getElementById('devices');
-    const macFields = document.getElementById('macFields');
-    const total = document.getElementById('total');
-    const result = document.getElementById('result');
-    let selectedPackage = 'hour';
-    let requestDetails = '';
-
-    function validDays() {
-      const raw = daysInput.value.trim();
-      if (!raw) return 0;
-      const days = Number(raw);
-      return Number.isInteger(days) && days >= 1 && days <= 365 ? days : 0;
-    }
-
-    function updateTotal() {
-      const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
-      total.textContent = selectedPackage === 'daily' && !validDays() ? 'KSh 0' : 'KSh ' + amount.toLocaleString('en-KE');
-    }
-
-    function choosePackage(type) {
-      selectedPackage = type;
-      const isHour = type === 'hour';
-      hourPackage.classList.toggle('selected', isHour);
-      dailyPackage.classList.toggle('selected', !isHour);
-      hourPackage.setAttribute('aria-pressed', String(isHour));
-      dailyPackage.setAttribute('aria-pressed', String(!isHour));
-      daysField.hidden = isHour;
-      result.style.display = 'none';
-      updateTotal();
-    }
-
-    function renderMacFields() {
-      const count = Number(devicesInput.value);
-      const existing = [...macFields.querySelectorAll('input')].map(input => input.value);
-      macFields.innerHTML = '';
-      for (let i = 0; i < count; i++) {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'mac-row';
-        const label = document.createElement('label');
-        label.htmlFor = 'mac' + (i + 1);
-        label.textContent = 'Device ' + (i + 1) + ' Wi-Fi MAC address';
-        const input = document.createElement('input');
-        input.id = 'mac' + (i + 1);
-        input.type = 'text';
-        input.autocomplete = 'off';
-        input.spellcheck = false;
-        input.placeholder = 'AA:BB:CC:DD:EE:FF';
-        input.value = existing[i] || '';
-        input.setAttribute('aria-label', label.textContent);
-        wrapper.append(label, input);
-        macFields.appendChild(wrapper);
-      }
-    }
-
-    function showError(message) {
-      result.style.display = 'block';
-      result.style.background = '#fff3e8';
-      result.style.color = '#9a4d00';
-      document.getElementById('resultTitle').textContent = 'Please check your details';
-      document.getElementById('resultMessage').textContent = message;
-      document.getElementById('requestText').textContent = '';
-      document.getElementById('copyButton').hidden = true;
-    }
-
-    hourPackage.addEventListener('click', () => choosePackage('hour'));
-    dailyPackage.addEventListener('click', () => choosePackage('daily'));
-    daysInput.addEventListener('input', updateTotal);
-    devicesInput.addEventListener('change', renderMacFields);
-
-    document.getElementById('submitButton').addEventListener('click', () => {
-      const phone = document.getElementById('phone').value.trim();
-      if (selectedPackage === 'daily' && !validDays()) return showError('Enter a whole number of days between 1 and 365.');
-      if (!/^0[17]\d{8}$/.test(phone)) return showError('Enter a valid Kenyan mobile number, for example 0712345678.');
-
-      const macs = [...macFields.querySelectorAll('input')].map(input => input.value.trim().toUpperCase());
-      const macPattern = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
-      if (macs.some(mac => !macPattern.test(mac))) return showError('Enter a valid Wi-Fi MAC address for every selected device. Use the format AA:BB:CC:DD:EE:FF.');
-      if (new Set(macs).size !== macs.length) return showError('Each device must have a different MAC address.');
-
-      const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
-      const packageName = selectedPackage === 'hour' ? '1 Hour' : validDays() + ' day(s)';
-
-      // Expiry is calculated from the moment the customer submits this request,
-      // then a 20-minute grace period is added. Times are displayed in Kenya time.
-      const submittedAt = new Date();
-      const packageMinutes = selectedPackage === 'hour' ? 60 : validDays() * 24 * 60;
-      const expiryAt = new Date(submittedAt.getTime() + (packageMinutes + 20) * 60 * 1000);
-      const kenyaTime = (date) => new Intl.DateTimeFormat('en-KE', {
-        timeZone: 'Africa/Nairobi', day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: 'numeric', minute: '2-digit', hour12: true
-      }).format(date);
-      const submittedText = kenyaTime(submittedAt);
-      const expiryText = kenyaTime(expiryAt);
-
-      requestDetails = 'CYPTECH WIFI APPROVAL REQUEST\n' +
-        'Package: ' + packageName + '\n' +
-        'Total: KSh ' + amount + '\n' +
-        'M-Pesa phone: ' + phone + '\n' +
-        'Devices requested: ' + macs.length + '\n' +
-        macs.map((mac, index) => 'Device ' + (index + 1) + ' MAC: ' + mac).join('\n') + '\n' +
-        'Request time: ' + submittedText + '\n' +
-        'EXPIRY TIME (includes 20-minute grace): ' + expiryText + '\n' +
-        'Status: PENDING MANUAL APPROVAL';
-
-      result.style.display = 'block';
-      result.style.background = '#eef7ff';
-      result.style.color = '#12466d';
-      document.getElementById('resultTitle').textContent = 'Opening Cyptech WhatsApp';
-      document.getElementById('resultMessage').textContent = 'WhatsApp is opening with your request and calculated expiry time already filled in. Check the details, then tap Send.';
-      document.getElementById('requestText').textContent = requestDetails;
-      document.getElementById('copyButton').hidden = false;
-      result.scrollIntoView({behavior:'smooth', block:'nearest'});
-
-      // Open WhatsApp with the customer's approval request pre-filled.
-      const whatsappUrl = 'https://wa.me/254714790486?text=' + encodeURIComponent(requestDetails);
-      window.location.href = whatsappUrl;
-    });
-
-    document.getElementById('copyButton').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(requestDetails);
-        document.getElementById('copyButton').textContent = 'COPIED';
-      } catch (error) {
-        document.getElementById('resultMessage').textContent += ' Select and copy the request text above manually.';
-      }
-    });
-
-    renderMacFields();
-    updateTotal();
-  </script>
+hourPackage.addEventListener('click',()=>choosePackage('hour'));
+dailyPackage.addEventListener('click',()=>choosePackage('daily'));
+daysInput.addEventListener('input',updateTotal);
+devicesInput.addEventListener('change',renderMacFields);
+payButton.addEventListener('click',startPayment);
+checkButton.addEventListener('click',()=>{autoPollUntil=Date.now()+120000;checkPaymentStatus();});
+whatsappLink.addEventListener('click',event=>{event.preventDefault();openWhatsApp();});
+renderMacFields();
+const restored=restorePayment();if(restored){currentPayment=restored;selectedPackage=restored.packageType;hourPackage.classList.toggle('selected',selectedPackage==='hour');dailyPackage.classList.toggle('selected',selectedPackage==='daily');hourPackage.setAttribute('aria-pressed',String(selectedPackage==='hour'));dailyPackage.setAttribute('aria-pressed',String(selectedPackage==='daily'));daysField.hidden=selectedPackage==='hour';if(selectedPackage==='daily')daysInput.value=String(restored.days);updateTotal();syncControls();if(restored.status==='completed'){showStatus('success','Payment previously confirmed','Re-enter your phone number and device MAC address(es), then send the approval request to WhatsApp.',restored.requestId);}else if(restored.status==='failed'||restored.status==='cancelled'){showStatus('error','Previous payment '+restored.status,'You may start a new payment attempt when ready.',restored.requestId);}else{showStatus('pending','Checking existing payment','Checking the status of your existing request. Do not create another payment while it is unresolved.',restored.requestId);autoPollUntil=Date.now()+120000;checkPaymentStatus();}}else{updateTotal();syncControls();}
+</script>
 </body>
 </html>
