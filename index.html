@@ -36,6 +36,10 @@
     button:disabled { opacity:.45; cursor:not-allowed; }
     #result { display:none; margin-top:16px; padding:14px; border-radius:10px; line-height:1.5; overflow-wrap:anywhere; }
     #requestText { white-space:pre-wrap; font-size:12px; margin-top:9px; }
+    .payment-slot { margin-top:16px; padding:15px; border:1px dashed #9bb4c8; border-radius:12px; background:#f8fbfd; }
+    .payment-slot h2 { margin-bottom:6px; }
+    .payment-slot p { margin:0; color:#66758a; font-size:12px; line-height:1.5; }
+    .payment-slot button { width:100%; margin-top:12px; padding:13px; border:0; border-radius:10px; background:#aab7c3; color:#fff; font-weight:700; }
     .notice { margin-top:15px; color:#718096; font-size:11px; line-height:1.5; text-align:center; }
     [hidden] { display:none !important; }
     @media(max-width:360px) { .card{padding:18px;} h1{font-size:22px;} }
@@ -105,7 +109,14 @@
       <button type="button" class="copy-button" id="copyButton">COPY REQUEST DETAILS</button>
     </section>
 
-    <p class="notice">Cyptech WiFi Solutions. Submitting this form prepares your approval request; it does not automatically approve the device or process an M-Pesa payment.</p>
+    <section class="payment-slot" id="payment-section">
+      <h2>Next: Make payment</h2>
+      <p>After sending your Wi-Fi approval request on WhatsApp, return to this page. Your payment page will be connected here by Cyptech. No payment is collected by this page yet.</p>
+      <!-- PAYMENT INTEGRATION PLACEHOLDER: Add your payment page URL/action here when ready. -->
+      <button type="button" disabled>PAYMENT PAGE NOT CONNECTED YET</button>
+    </section>
+
+    <p class="notice">Cyptech WiFi Solutions. WhatsApp requests are sent to the administrator for manual review. Internet access is enabled only after payment is confirmed and the device MAC address is added to the Tenda whitelist.</p>
   </main>
 
   <script>
@@ -213,7 +224,7 @@
 
       // Open WhatsApp with the customer's approval request pre-filled.
       const whatsappUrl = 'https://wa.me/254714790486?text=' + encodeURIComponent(requestDetails);
-      window.location.href = whatsappUrl;
+      window.open(whatsappUrl, '_blank', 'noopener');
     });
 
     document.getElementById('copyButton').addEventListener('click', async () => {
