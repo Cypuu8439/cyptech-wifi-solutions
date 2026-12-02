@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyptech WiFi Solutions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:22px 14px;background:#f3f8f4;color:#173222;font-family:Arial,sans-serif}.card{max-width:460px;margin:auto;background:#fff;border:1px solid #e0eae3;border-radius:22px;padding:24px;box-shadow:0 12px 35px #17322212}.brand{text-align:center}.brand h1{margin:0;color:#168344;letter-spacing:2px}.brand p{margin:5px 0 20px;color:#68786d;font-size:12px;letter-spacing:2px}.muted{color:#68786d;font-size:13px}.option{border:1px solid #dce7df;border-radius:14px;padding:15px;margin:10px 0;cursor:pointer}.option.selected{border:2px solid #168344;background:#f5fbf6;padding:14px}.line{display:flex;justify-content:space-between;gap:10px;font-weight:bold}.price{color:#168344;font-size:19px}label{display:block;font-weight:bold;font-size:13px;margin:15px 0 7px}input,select{width:100%;padding:13px;border:1px solid #ccdacf;border-radius:10px;font-size:16px}.hidden{display:none}.summary{background:#eff6f0;padding:16px;border-radius:14px;margin-top:18px}.amount{font-size:30px;color:#168344;font-weight:bold;margin:5px 0}button{width:100%;border:0;border-radius:12px;background:#168344;color:white;font-weight:bold;font-size:16px;padding:15px;margin-top:16px;cursor:pointer}button:disabled{opacity:.45}.result{display:none;margin-top:18px;padding:17px;border:1px solid #a8d7b6;background:#f1fbf4;border-radius:14px;text-align:center}.result.show{display:block}.password{font-size:22px;font-weight:bold;color:#168344;background:white;padding:13px;border:1px dashed #8bc99d;border-radius:10px;margin:12px 0}.demo{font-size:11px;color:#80551b;background:#fff5e4;padding:10px;border-radius:8px;line-height:1.45}.foot{text-align:center;font-size:11px;color:#68786d;margin-top:16px}
+</style>
+</head>
+<body>
+<main class="card">
+<header class="brand"><h1>CYPTECH</h1><p>WIFI SOLUTIONS</p></header>
+<h3>Choose your package</h3>
+<div id="hour" class="option selected" role="button" tabindex="0" onclick="choose('hour')" onkeydown="if(event.key==='Enter'||event.key===' ')choose('hour')">
+ <div class="line"><span>1 Hour Package</span><span class="price">KSh 15</span></div><div class="muted">Fixed price — click to select</div>
+</div>
+<div id="daily" class="option" role="button" tabindex="0" onclick="choose('daily')" onkeydown="if(event.key==='Enter'||event.key===' ')choose('daily')">
+ <div class="line"><span>Daily Package</span><span class="price">KSh 42/day</span></div><div class="muted">Enter the number of days you need</div>
+</div>
+<section id="daysBox" class="hidden">
+ <label for="days">Number of days</label><input id="days" type="number" min="1" max="365" step="1" value="7" oninput="update()">
+</section>
+<label for="devices">Number of devices to connect</label>
+<select id="devices"><option value="1">1 device</option><option value="2">2 devices</option><option value="3" selected>3 devices</option><option value="4">4 devices</option><option value="5">5 devices</option></select>
+<label for="phone">M-Pesa phone number</label>
+<input id="phone" type="tel" maxlength="10" placeholder="07XXXXXXXX">
+<div class="summary"><div class="muted">TOTAL TO PAY</div><div class="amount" id="amount">KSh 15</div><div class="muted" id="math">1 hour — fixed price</div></div>
+<button id="pay" onclick="payDemo()">PAY NOW</button>
+<section class="result" id="result"><strong>Demo checkout complete</strong><p>Your WiFi password:</p><div class="password">YOUR-WIFI-PASSWORD</div><div class="muted" id="access"></div><p class="demo">DEMO ONLY: This preview does not initiate a real M-Pesa payment or activate internet access. Live Daraja payment and hotspot integration must be connected before customer use.</p></section>
+<p class="foot">Cyptech WiFi Solutions • Fast and affordable connectivity</p>
+</main>
+<script>
+let selected='hour';
+function choose(p){selected=p;document.getElementById('hour').classList.toggle('selected',p==='hour');document.getElementById('daily').classList.toggle('selected',p==='daily');document.getElementById('daysBox').classList.toggle('hidden',p!=='daily');document.getElementById('result').classList.remove('show');update()}
+function update(){let d=Number(document.getElementById('days').value),valid=Number.isInteger(d)&&d>=1&&d<=365;let total=selected==='hour'?15:(valid?42*d:0);document.getElementById('amount').textContent=(selected==='hour'||valid)?'KSh '+total.toLocaleString('en-KE'):'Enter valid days';document.getElementById('math').textContent=selected==='hour'?'1 hour — fixed price':(valid?d+' days × KSh 42':'Enter a whole number from 1 to 365');document.getElementById('pay').disabled=selected==='daily'&&!valid}
+function payDemo(){let phone=document.getElementById('phone').value.trim();if(!/^0[17]\d{8}$/.test(phone)){alert('Enter a valid Kenyan mobile number, e.g. 0712345678.');return}let d=Number(document.getElementById('days').value);document.getElementById('access').textContent=(selected==='hour'?'1 hour':d+' days')+' • '+document.getElementById('devices').value+' device(s) selected';document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'})}
+update();
+</script>
+</body>
+                                                                                                  </html>
