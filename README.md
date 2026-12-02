@@ -6,7 +6,7 @@ A static Wi-Fi package page with Vercel serverless endpoints for Courtney Tech M
 
 The browser validates the customer's Kenyan phone number, package, and device MAC addresses. It sends only the phone, package choice, duration, and an idempotency reference to `/api/stk`. The Vercel function recomputes the amount from the package (`KSh 15` for one hour; `KSh 42` per daily-package day) and calls Courtney Tech from the server. API credentials are never sent to browser code.
 
-The page polls `/api/payment-status` every few seconds. It treats only `status: "completed"` as confirmation. Courtney Tech's published docs currently describe manual test webhook deliveries, not live merchant payment webhooks, so the confirmation display uses polling rather than a callback. Once payment is confirmed, the page reveals the WhatsApp approval action. Wi-Fi access still requires the administrator's manual MAC-address approval.
+The page polls `/api/payment-status` every few seconds. It treats only `status: "completed"` as confirmation. Courtney Tech's published docs currently describe manual test webhook deliveries, not live merchant payment webhooks, so the confirmation display uses polling rather than a callback. Once payment is confirmed, the page reveals the WhatsApp approval action. That message uses the M-Pesa phone number stored with the successful payment request; customers enter their device MAC address(es) on the page. Wi-Fi access still requires the administrator's manual MAC-address approval.
 
 A request can create a real M-Pesa prompt. The page does not automatically retry an unresolved request with a new idempotency key. If a request times out, retain and check the displayed reference before taking another payment.
 
