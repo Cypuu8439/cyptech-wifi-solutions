@@ -31,11 +31,17 @@
     .mac-row small { display:block; color:#66758a; font-size:11px; margin:5px 0 0; }
     .total { margin:19px 0; padding:15px; border-radius:12px; background:#f1f6fa; display:flex; justify-content:space-between; align-items:center; }
     .total strong { font-size:22px; color:#0877c9; }
-    .submit-button,.copy-button { width:100%; border:0; border-radius:11px; padding:15px; color:white; background:#0877c9; font-size:15px; font-weight:800; cursor:pointer; }
+    .submit-button,.copy-button,.whatsapp-link { display:block; width:100%; border:0; border-radius:11px; padding:15px; color:white; background:#0877c9; font-size:15px; font-weight:800; cursor:pointer; text-align:center; text-decoration:none; }
     .copy-button { margin-top:9px; background:#173d5e; }
+    .whatsapp-link { margin-top:12px; background:#168b50; }
     button:disabled { opacity:.45; cursor:not-allowed; }
     #result { display:none; margin-top:16px; padding:14px; border-radius:10px; line-height:1.5; overflow-wrap:anywhere; }
     #requestText { white-space:pre-wrap; font-size:12px; margin-top:9px; }
+    .send-table { width:100%; border-collapse:collapse; margin-top:13px; font-size:13px; }
+    .send-table th,.send-table td { border:1px solid #d7e0e9; padding:10px; text-align:left; vertical-align:top; }
+    .send-table th { background:#edf5fb; }
+    .send-box { margin:16px 0; padding:14px; border:1px solid #cfe4d8; background:#f1fbf5; border-radius:13px; }
+    .send-box h2 { color:#17683e; }
     .payment-slot { margin-top:16px; padding:15px; border:1px dashed #9bb4c8; border-radius:12px; background:#f8fbfd; }
     .payment-slot h2 { margin-bottom:6px; }
     .payment-slot p { margin:0; color:#66758a; font-size:12px; line-height:1.5; }
@@ -55,14 +61,15 @@
 
     <section class="step-card" aria-labelledby="prepareTitle">
       <h2 id="prepareTitle">Before you choose a package</h2>
-      <p class="muted">First, find and copy the Wi-Fi MAC address of the phone or device you want to connect.</p>
+      <p class="muted">Find and copy the Wi-Fi MAC address of the phone or device you want to connect.</p>
       <ol>
         <li>Open <strong>Settings</strong> on your phone.</li>
         <li>Tap <strong>About phone</strong>.</li>
         <li>Open <strong>Detailed info and specs</strong>.</li>
         <li>Tap <strong>Status</strong>.</li>
         <li>Find <strong>Wi-Fi MAC address</strong> and copy it.</li>
-        <li>Return to this Cyptech page and paste the address below.</li>
+        <li>Return here and paste it into the MAC address box below.</li>
+        <li>Tap the green WhatsApp link below the MAC address boxes to send it to Cyptech.</li>
       </ol>
       <div class="tip"><strong>Important for Android:</strong> When connected to Cyptech Wi-Fi, set Privacy/MAC address type to <strong>Use device MAC</strong> so the address you submit matches the address seen by the router. On iPhone, find it under Settings → General → About → Wi-Fi Address.</div>
       <div class="tip"><strong>Connection note:</strong> If Cyptech Wi-Fi has no internet until approval, use mobile data to open this page and submit your request.</div>
@@ -91,8 +98,21 @@
     <div class="field">
       <label>Wi-Fi MAC address(es)</label>
       <div id="macFields"></div>
-      <div class="muted">Enter one MAC address for each device selected above. Example: C0:16:93:09:94:95</div>
+      <div class="muted">Paste one MAC address for each device selected above. Example: C0:16:93:09:94:95</div>
     </div>
+
+    <section class="send-box">
+      <h2>Send your copied MAC address to WhatsApp</h2>
+      <p class="muted">After pasting your copied MAC address above, tap the green link. WhatsApp will open to Cyptech with your MAC address and package details already filled in.</p>
+      <table class="send-table">
+        <tr><th>Step</th><th>What to do</th></tr>
+        <tr><td>1</td><td>Copy your Wi-Fi MAC address from phone settings.</td></tr>
+        <tr><td>2</td><td>Paste it in the MAC address box above.</td></tr>
+        <tr><td>3</td><td>Tap the green WhatsApp link below.</td></tr>
+        <tr><td>4</td><td>Tap <strong>Send</strong> in WhatsApp to send it to Cyptech.</td></tr>
+      </table>
+      <a href="#" class="whatsapp-link" id="whatsappLink">TAP HERE TO SEND MAC ADDRESS TO WHATSAPP</a>
+    </section>
 
     <div class="field">
       <label for="phone">M-Pesa phone number</label>
@@ -100,7 +120,7 @@
     </div>
 
     <div class="total"><span>Total to pay</span><strong id="total">KSh 15</strong></div>
-    <button type="button" class="submit-button" id="submitButton">SUBMIT WI-FI APPROVAL REQUEST</button>
+    <button type="button" class="submit-button" id="submitButton">SUBMIT FULL WI-FI APPROVAL REQUEST</button>
 
     <section id="result" role="status" aria-live="polite">
       <strong id="resultTitle">Request details prepared</strong>
@@ -178,6 +198,38 @@
       }
     }
 
+    function buildRequest(requirePhone) {
+      const phone = document.getElementById('phone').value.trim();
+      if (selectedPackage === 'daily' && !validDays()) throw new Error('Enter a whole number of days between 1 and 365.');
+      if (requirePhone && !/^0[17]\d{8}$/.test(phone)) throw new Error('Enter a valid Kenyan mobile number, for example 0712345678.');
+
+      const macs = [...macFields.querySelectorAll('input')].map(input => input.value.trim().toUpperCase());
+      const macPattern = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
+      if (macs.some(mac => !macPattern.test(mac))) throw new Error('Paste a valid Wi-Fi MAC address for every selected device. Use the format AA:BB:CC:DD:EE:FF.');
+
+      const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
+      const packageName = selectedPackage === 'hour' ? '1 Hour' : validDays() + ' day(s)';
+      return 'CYPTECH WIFI APPROVAL REQUEST\n' +
+        'Package: ' + packageName + '\n' +
+        'Total: KSh ' + amount + '\n' +
+        'M-Pesa phone: ' + (phone || 'Not provided yet') + '\n' +
+        'Devices requested: ' + macs.length + '\n' +
+        macs.map((mac, index) => 'Device ' + (index + 1) + ' MAC: ' + mac).join('\n') + '\n' +
+        'Status: PENDING MANUAL APPROVAL';
+    }
+
+    function openWhatsApp(requirePhone) {
+      try {
+        requestDetails = buildRequest(requirePhone);
+        const whatsappUrl = 'https://wa.me/254714790486?text=' + encodeURIComponent(requestDetails);
+        window.open(whatsappUrl, '_blank', 'noopener');
+        return true;
+      } catch (error) {
+        showError(error.message);
+        return false;
+      }
+    }
+
     function showError(message) {
       result.style.display = 'block';
       result.style.background = '#fff3e8';
@@ -193,38 +245,30 @@
     daysInput.addEventListener('input', updateTotal);
     devicesInput.addEventListener('change', renderMacFields);
 
+    document.getElementById('whatsappLink').addEventListener('click', (event) => {
+      event.preventDefault();
+      if (openWhatsApp(false)) {
+        result.style.display = 'block';
+        result.style.background = '#eef7ff';
+        result.style.color = '#12466d';
+        document.getElementById('resultTitle').textContent = 'WhatsApp is ready';
+        document.getElementById('resultMessage').textContent = 'WhatsApp has opened with your MAC address and package details. Tap Send in WhatsApp to deliver the request to Cyptech.';
+        document.getElementById('requestText').textContent = requestDetails;
+        document.getElementById('copyButton').hidden = false;
+      }
+    });
+
     document.getElementById('submitButton').addEventListener('click', () => {
-      const phone = document.getElementById('phone').value.trim();
-      if (selectedPackage === 'daily' && !validDays()) return showError('Enter a whole number of days between 1 and 365.');
-      if (!/^0[17]\d{8}$/.test(phone)) return showError('Enter a valid Kenyan mobile number, for example 0712345678.');
-
-      const macs = [...macFields.querySelectorAll('input')].map(input => input.value.trim().toUpperCase());
-      const macPattern = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
-      if (macs.some(mac => !macPattern.test(mac))) return showError('Enter a valid Wi-Fi MAC address for every selected device. Use the format AA:BB:CC:DD:EE:FF.');
-      if (new Set(macs).size !== macs.length) return showError('Each device must have a different MAC address.');
-
-      const amount = selectedPackage === 'hour' ? 15 : validDays() * 42;
-      const packageName = selectedPackage === 'hour' ? '1 Hour' : validDays() + ' day(s)';
-      requestDetails = 'CYPTECH WIFI APPROVAL REQUEST\n' +
-        'Package: ' + packageName + '\n' +
-        'Total: KSh ' + amount + '\n' +
-        'M-Pesa phone: ' + phone + '\n' +
-        'Devices requested: ' + macs.length + '\n' +
-        macs.map((mac, index) => 'Device ' + (index + 1) + ' MAC: ' + mac).join('\n') + '\n' +
-        'Status: PENDING MANUAL APPROVAL';
-
-      result.style.display = 'block';
-      result.style.background = '#eef7ff';
-      result.style.color = '#12466d';
-      document.getElementById('resultTitle').textContent = 'Opening Cyptech WhatsApp';
-      document.getElementById('resultMessage').textContent = 'Your request details are ready. WhatsApp will open with your package, phone number and Wi-Fi MAC address(es) already filled in. Tap Send in WhatsApp to submit your approval request.';
-      document.getElementById('requestText').textContent = requestDetails;
-      document.getElementById('copyButton').hidden = false;
-      result.scrollIntoView({behavior:'smooth', block:'nearest'});
-
-      // Open WhatsApp with the customer's approval request pre-filled.
-      const whatsappUrl = 'https://wa.me/254714790486?text=' + encodeURIComponent(requestDetails);
-      window.open(whatsappUrl, '_blank', 'noopener');
+      if (openWhatsApp(true)) {
+        result.style.display = 'block';
+        result.style.background = '#eef7ff';
+        result.style.color = '#12466d';
+        document.getElementById('resultTitle').textContent = 'WhatsApp is ready';
+        document.getElementById('resultMessage').textContent = 'Your full request is ready. Tap Send in WhatsApp to submit it to Cyptech.';
+        document.getElementById('requestText').textContent = requestDetails;
+        document.getElementById('copyButton').hidden = false;
+        result.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }
     });
 
     document.getElementById('copyButton').addEventListener('click', async () => {
